@@ -1,13 +1,13 @@
 import{mkdirSync as a,readdirSync as b,readFileSync as c,writeFileSync as d}from'node:fs';
 let{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env,
-[V,D,R,A,U,M]='#VALUE! #DIV/0! #REF! #N/A #NUM! #NAME?'.split(' ').map(e=>({e})),X={e:'#CIRC!'},B={__proto__:null,TRUE:!0,FALSE:!1},
-E=v=>v?.e!==undefined,f=x=>Number.isFinite(x)?x:U,
+[V,D,R,A,U,M]='#VALUE! #DIV/0! #REF! #N/A #NUM! #NAME?'.split(' ').map(e=>({e})),X={e:'#CIRC!'},B={TRUE:!0,FALSE:!1},
+E=v=>v?.e!=null,f=x=>Number.isFinite(x)?x:U,
 tn=v=>typeof v=='number',ts=v=>typeof v=='string',tb=v=>typeof v=='boolean',
 G=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y,
 NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/,
 n=v=>tn(v)?v:v===null?0:E(v)?v:tb(v)?+v:(v=NR.exec(v))?v[2]=='%'?+v[1]/100:+v[1]:V,
-t=v=>ts(v)?v:v===null?'':E(v)?v:tb(v)?v?'TRUE':'FALSE':v==0?'0':String(Number(v.toPrecision(15))),
-h=v=>tb(v)?v:E(v)?v:v===null?!1:tn(v)?v!=0:B[v.toUpperCase()]??V,
+t=v=>ts(v)?v:v===null?'':E(v)?v:tb(v)?v?'TRUE':'FALSE':String(Number(v.toPrecision(15))),
+h=v=>tb(v)?v:E(v)?v:v===null?!1:tn(v)?!!v:B[v.toUpperCase()]??V,
 k=v=>tn(v)?0:ts(v)?1:2,
 o=(a,b)=>{a??=b===null?0:tn(b)?0:ts(b)?'':!1;b??=tn(a)?0:ts(a)?'':!1;let x=k(a),y=k(b);return x!=y?x<y?-1:1:(x==1&&(a=a.toLowerCase(),b=b.toLowerCase()),a<b?-1:a>b?1:0)};
 function ps(s){let T=[],m,i=0;G.lastIndex=0;while(m=G.exec(s))T.push(m);
